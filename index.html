@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbal Ability Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .valentine-theme {
+            background-color: #ffe6e6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 700px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px;
+            transition: all 0.3s;
+        }
+        
+        .valentine-container {
+            background-color: #fff0f5;
+            border: 2px solid #ffb6c1;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .page {
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .valentine-theme h1 {
+            color: #c70060;
+        }
+        
+        h2 {
+            color: #444;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+        
+        .question-container {
+            margin: 30px 0;
+        }
+        
+        .question {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .option-btn {
+            width: 80%;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option-btn:hover {
+            background-color: #e9ecef;
+        }
+        
+        .option-clicked {
+            background-color: #e7f1ff;
+            border-color: #0069d9;
+        }
+        
+        .correct-answer {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .wrong-answer {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .start-btn, .next-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s;
+        }
+        
+        .start-btn:hover, .next-btn:hover {
+            background-color: #0056b3;
+        }
+        
+        .valentine-btn {
+            background-color: #ff4081;
+        }
+        
+        .valentine-btn:hover {
+            background-color: #f50057;
+        }
+        
+        .media-container {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .valentine-theme .media-container {
+            background-color: #fff5f7;
+        }
+        
+        .media-placeholder {
+            width: 100%;
+            height: 250px;          /* ← controls media height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .media-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;    /* no stretching */
+            border-radius: 12px;
+        }
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slideshow img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            animation: slideShow 24s infinite;
+            border-radius: 12px;
+        }
+
+        /* timing — evenly spaced */
+        .slideshow img:nth-child(1) { animation-delay: 0s; }
+        .slideshow img:nth-child(2) { animation-delay: 6s; }
+        .slideshow img:nth-child(3) { animation-delay: 12s; }
+        .slideshow img:nth-child(4) { animation-delay: 18s; }
+
+        @keyframes slideShow {
+            0%   { opacity: 0; transform: scale(1); }
+            8%   { opacity: 1; }
+            33%  { opacity: 1; transform: scale(1.04); }
+            41%  { opacity: 0; }
+            100% { opacity: 0; transform: scale(1); }
+        }
+
+        .slideshow img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            animation: fadeSlide 20s infinite;
+            transition: opacity 1s ease-in-out;
+            border-radius: 12px;
+        }
+
+        /* Delay each image */
+        .slideshow img:nth-child(1) { animation-delay: 0s; }
+        .slideshow img:nth-child(2) { animation-delay: 5s; }
+        .slideshow img:nth-child(3) { animation-delay: 10s; }
+        .slideshow img:nth-child(4) { animation-delay: 15s; }
+
+        @keyframes fadeSlide {
+            0%   { opacity: 0; }
+            5%   { opacity: 1; }
+            25%  { opacity: 1; }
+            30%  { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        
+        .dart-game {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .dart-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto 30px;
+        }
+        
+        .dart-board {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, 
+                #fff 0%, 
+                #fff 10%, 
+                #ff4444 10%, 
+                #ff4444 20%, 
+                #fff 20%, 
+                #fff 30%, 
+                #ff4444 30%, 
+                #ff4444 40%, 
+                #fff 40%, 
+                #fff 50%, 
+                #ff4444 50%, 
+                #ff4444 60%, 
+                #fff 60%, 
+                #fff 70%, 
+                #ff4444 70%, 
+                #ff4444 80%, 
+                #fff 80%, 
+                #fff 90%, 
+                #ff4444 90%, 
+                #ff4444 100%);
+            border-radius: 50%;
+            border: 8px solid #333;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+        
+        .dart-target {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            padding: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+        
+        .dart {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #ff9800;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            transform-origin: 50% 100%;
+            transition: all 0.5s ease;
+            z-index: 3;
+            display: none;
+        }
+        
+        .dart-thrown {
+            display: block;
+            animation: throwDart 0.5s forwards;
+        }
+        
+        @keyframes throwDart {
+            0% {
+                transform: rotate(0deg) scale(0.5);
+                opacity: 0;
+                top: -50px;
+                left: 50%;
+            }
+            100% {
+                transform: rotate(45deg) scale(1);
+                opacity: 1;
+                top: 45%;
+                left: 45%;
+            }
+        }
+        
+        .throw-dart-btn {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+        
+        .throw-dart-btn:hover {
+            background-color: #e68900;
+            transform: scale(1.05);
+        }
+        
+        .throw-dart-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .final-message {
+            font-size: 24px;
+            color: #c70060;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+        
+        .kappa-btn {
+            background-color: #9c27b0;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+        
+        .kappa-btn:hover {
+            background-color: #7b1fa2;
+            transform: scale(1.05);
+        }
+        
+        .retry-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.2s;
+        }
+        
+        .retry-btn:hover {
+            background-color: #5a6268;
+        }
+        
+        .progress-bar {
+            height: 5px;
+            background-color: #e0e0e0;
+            border-radius: 2.5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #007bff;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .valentine-progress {
+            background-color: #ff4081;
+        }
+        
+        .correct-feedback {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 18px;
+            animation: fadeIn 0.3s;
+        }
+        
+        .wrong-feedback {
+            color: #dc3545;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 18px;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+    
+    <!-- Page 1: Start screen -->
+    <div class="container page" id="page1">
+        <h1>Online Verbal Ability Assessment</h1>
+        <p>This assessment evaluates your verbal reasoning skills including word meaning and sentence completion.</p>
+        <p>Please answer all questions carefully.</p>
+        <div class="question-container">
+            <p><strong>Instructions:</strong></p>
+            <p>1. Read each question carefully</p>
+            <p>2. Select the best answer</p>
+            <p>3. You cannot return to previous questions</p>
+        </div>
+        <button class="start-btn" id="startBtn">Start Assessment</button>
+    </div>
+    
+    <!-- Page 2: Verbal Question 1 -->
+    <div class="container page hidden" id="page2">
+        <h2>Verbal Ability Assessment</h2>
+        <div class="question-container">
+            <p class="question">Question 1: Word Meaning</p>
+            <p>"The instructions were deliberately vague, leaving us confused about the next steps."</p>
+            <p>The word "vague" is closest in meaning to:</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="false">A) clear</button>
+            <button class="option-btn" data-correct="false">B) detailed</button>
+            <button class="option-btn" data-correct="true">C) unclear</button>
+            <button class="option-btn" data-correct="false">D) helpful</button>
+        </div>
+        <div id="feedback2"></div>
+    </div>
+    
+    <!-- Page 3: Verbal Question 2 -->
+    <div class="container page hidden" id="page3">
+        <h2>Verbal Ability Assessment</h2>
+        <div class="question-container">
+            <p class="question">Question 2: Logical Completion</p>
+            <p>"She worked with great __________, finishing the complex report well before the deadline."</p>
+            <p>Which word best completes the sentence?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="false">A) delay</button>
+            <button class="option-btn" data-correct="false">B) carelessness</button>
+            <button class="option-btn" data-correct="true">C) efficiency</button>
+            <button class="option-btn" data-correct="false">D) confusion</button>
+        </div>
+        <div id="feedback3"></div>
+    </div>
+    
+    <!-- Page 4: Bait Valentine Question -->
+    <div class="container page hidden" id="page4">
+        <h2>Assessment Complete</h2>
+        <div class="question-container">
+            <p class="question">Will you be my Valentine?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" id="baitYes">Yes</button>
+            <button class="option-btn" id="baitNo">No</button>
+        </div>
+    </div>
+    
+    <!-- Page 5: Angry Media (Bait Yes) -->
+    <div class="container page hidden" id="page5">
+        <h2></h2>
+        <div class="media-container">
+            <div class="media-placeholder">
+                    <img src="media/bhondu.jpg.jpg" alt="bhondu" class="media-img">
+            </div>
+            <p>HOW DO I KNOW YOU ARE MY RIDDHIII?</p>
+        </div>
+        <button class="next-btn" id="beginVerification">VERIFY IT'S YOU!!</button>
+    </div>
+    
+    <!-- Page 6: Sus Media (Bait No) -->
+    <div class="container page hidden" id="page6">
+        <h2>Hmm... Suspicious</h2>
+        <div class="media-container">
+            <div class="media-placeholder">
+                <img src="media/who.jpg" alt="who" class="media-img">
+            </div>
+            <p>my bubu would never deny a date w me...</p>
+        </div>
+        <button class="retry-btn" id="retryBait">Try Again</button>
+    </div>
+    
+    <!-- Page 7: Identity Question 1 -->
+    <div class="container page hidden" id="page7">
+        <h2>Identity Verification</h2>
+        <div class="question-container">
+            <p class="question">1. Who was one of the first authors Riddhi read, and what was the book?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="false">Matilda's Roald Dalh</button>
+            <button class="option-btn" data-correct="false">Roald Matilda's Dalh</button>
+            <button class="option-btn" data-correct="true">roald dahl's Matilda</button>
+        </div>
+        <div id="feedback7"></div>
+    </div>
+    
+    <!-- Page 8: Identity Question 2 -->
+    <div class="container page hidden" id="page8">
+        <h2>Identity Verification</h2>
+        <div class="question-container">
+            <p class="question">2. What does she love eating?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="true">Crispy & Cheesy</button>
+            <button class="option-btn" data-correct="false">Mess ka khana</button>
+        </div>
+        <div id="feedback8"></div>
+    </div>
+    
+    <!-- Page 9: Identity Question 3 -->
+    <div class="container page hidden" id="page9">
+        <h2>Identity Verification</h2>
+        <div class="question-container">
+            <p class="question">3. What is the correct pronunciation of this word: "PERFECT"</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="false">/ˈpɜː.fekt/</button>
+            <button class="option-btn" data-correct="true">paphackk</button>
+            <button class="option-btn" data-correct="false">purrfeckt</button>
+        </div>
+        <div id="feedback9"></div>
+    </div>
+    
+    <!-- Page 10: Identity Question 4 -->
+    <div class="container page hidden" id="page10">
+        <h2>Identity Verification</h2>
+        <div class="question-container">
+            <p class="question">4. What would my Riddhi pick?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="false">Jaljeera</button>
+            <button class="option-btn" data-correct="true">Dark chocolate</button>
+            <button class="option-btn" data-correct="false">Butter milk</button>
+        </div>
+        <div id="feedback10"></div>
+    </div>
+    
+    <!-- Page 11: Identity Question 5 -->
+    <div class="container page hidden" id="page11">
+        <h2>Identity Verification</h2>
+        <div class="question-container">
+            <p class="question">5. What would make my Riddhi look pretty?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-special="true">Jhumka & Kajal</button>
+            <button class="option-btn" data-special="true">Saree</button>
+            <button class="option-btn" data-special="true">Western wear</button>
+        </div>
+    </div>
+    
+    <!-- Page 12: Already Pretty Media -->
+    <div class="container page hidden" id="page12">
+        <h2>WRONG!!!</h2>
+        <div class="media-container">
+            <div class="media-placeholder">
+                <img src="media/pretty.jpg" alt="pretty" class="media-img">
+            </div>
+            <p></p>
+        </div>
+        <button class="next-btn" id="nextAfterPretty">Next Question</button>
+    </div>
+    
+    <!-- Page 13: Identity Question 6 -->
+    <div class="container page hidden" id="page13">
+        <h2>Identity Verification</h2>
+        <div class="question-container">
+            <p class="question">6. Complete the sentence: "The oversized sweater was not ____"</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="false">Thick</button>
+            <button class="option-btn" data-correct="true">Phaaat</button>
+            <button class="option-btn" data-correct="false">Fat</button>
+        </div>
+        <div id="feedback13"></div>
+    </div>
+    
+    <!-- Page 14: Identity Question 7 -->
+    <div class="container page hidden" id="page14">
+        <h2>Identity Verification</h2>
+        <div class="question-container">
+            <p class="question">7. Who would my Riddhi throw a dart at?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" data-correct="false">diesel & paw bhaji</button>
+            <button class="option-btn" data-correct="true">her roommate</button>
+            <button class="option-btn" data-correct="false">Me</button>
+        </div>
+        <div id="feedback14"></div>
+    </div>
+    
+    <!-- Page 15: Dart Game -->
+    <div class="container page hidden" id="page15">
+        <h2></h2>
+        <div class="dart-game">
+            <p>THROW THE DART</p>
+            <div class="dart-container">
+                <div class="dart-board"></div>
+                <div class="dart-target">ANNOYING<br>ROOMMATE</div>
+                <div class="dart" id="dart"></div>
+            </div>
+            <button class="throw-dart-btn" id="throwDart">Throw Dart!</button>
+        </div>
+        <button class="next-btn hidden" id="afterDart">Next</button>
+    </div>
+    
+    <!-- Page 16: Council Meme Media -->
+    <div class="container page hidden" id="page16">
+        <h2>HMMMMM...so you've made it till here</h2>
+        <div class="media-container">
+            <div class="media-placeholder">
+                <img src="media/council.jpg" alt="council" class="media-img">
+            </div>
+        </div>
+        <button class="next-btn" id="afterCouncil">Next</button>
+    </div>
+    
+    <!-- Page 17: You Are My Riddhi Media -->
+    <div class="container valentine-container page hidden" id="page17">
+        <h2>✓OMGGG...you really are my ridhhiii</h2>
+        <div class="media-container">
+            <div class="media-placeholder">
+                <img src="media/you.jpeg" alt="you" class="media-img">
+            </div>
+            <p>LOOK!...MY CUTU BABYYY</p>
+        </div>
+        <button class="next-btn valentine-btn" id="afterVerification">Next</button>
+    </div>
+    
+    <!-- Page 18: Actual Valentine Question -->
+    <div class="container valentine-container page hidden" id="page18">
+        <h1></h1>
+        <h2>Will you be my Valentine?</h2>
+        <div class="options">
+            <button class="option-btn" id="realYes">Yes</button>
+            <button class="option-btn" id="realNo">No</button>
+        </div>
+    </div>
+    
+    <!-- Page 19: Sad Media (Real No) -->
+    <div class="container valentine-container page hidden" id="page19">
+        <h2>okjii ab tang nahi karenge</h2>
+        <div class="media-container">
+            <div class="media-placeholder">
+                <img src="media/sad.jpg" alt="sad" class="media-img">
+            </div>
+            <p>come onnnn...click yes plizzz (grown ahh man btw)</p>
+        </div>
+        <button class="retry-btn" id="retryReal">Try Again</button>
+    </div>
+    
+    <!-- Page 20: Bike Ride Question -->
+    <div class="container valentine-container page hidden" id="page20">
+        <h1></h1>
+        <div class="question-container">
+            <p class="question">Would you like to go for a bike ride and break the Valentine's mata vraat there?</p>
+        </div>
+        <div class="options">
+            <button class="option-btn" id="bikeYeah">YEAHH</button>
+            <button class="option-btn" id="bikeHellYeah">HELLL YEAHHH</button>
+        </div>
+    </div>
+    
+    <!-- Page 21: Pakka? -->
+    <div class="container valentine-container page hidden" id="page21">
+        <h1 class="final-message">Pakka?</h1>
+        <button class="kappa-btn" id="kappaBtn">Kappa</button>
+    </div>
+    
+    <!-- Page 22: Final Message -->
+    <div class="container valentine-container page hidden" id="page22">
+        <h1>YEYYEYEYEYEYEY</h1>
+        <div class="media-placeholder">
+            <div class="slideshow">
+                <img src="media/pic8.jpeg" alt="pic8">
+                <img src="media/pic1.jpeg" alt="pic1">
+                <img src="media/pic6.jpeg" alt="pic6">
+                <img src="media/pic5.jpeg" alt="pic5">
+                <img src="media/pic10.jpeg" alt="pic10">
+                <img src="media/pic3.jpeg" alt="pic3">
+                <img src="media/pic7.jpeg" alt="pic7">
+                <img src="media/pic2.jpeg" alt="pic2">
+                
+            </div>
+        </div>
+        <p>my momo, my phaley, my thukpa, mychutney, my bubu, my zandu, my bhondi...now my VALENTINEEE </p>
+        <p>i love youuu sooo maach❤️</p>
+    </div>
+    
+    <!-- Page 23: Wrong Answer Media -->
+    <div class="container page hidden" id="page23">
+        <h2></h2>
+        <div class="media-container">
+            <div class="media-placeholder">
+                <img src="media/can't prove.jpg" alt="denzel" class="media-img">
+            </div>
+            <p></p>
+        </div>
+        <button class="retry-btn" id="retryWrong">Try Again</button>
+    </div>
+
+    <script>
+        // Progress tracking
+        const totalPages = 22;
+        const progressBar = document.getElementById('progress');
+        let currentPage = 1;
+        let wrongAnswerPage = null;
+        
+        // Update progress bar
+        function updateProgress() {
+            const percent = ((currentPage - 1) / totalPages) * 100;
+            progressBar.style.width = `${percent}%`;
+            
+            // Switch to valentine theme ONLY after page 17
+            if (currentPage >= 17) {
+                document.body.classList.add('valentine-theme');
+                progressBar.classList.add('valentine-progress');
+            } else {
+                document.body.classList.remove('valentine-theme');
+                progressBar.classList.remove('valentine-progress');
+            }
+        }
+        
+        // Navigate to a specific page
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            const targetPage = document.getElementById(`page${pageNumber}`);
+            targetPage.classList.remove('hidden');
+            
+            currentPage = pageNumber;
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+        
+        // Handle option clicks with visual feedback
+        function handleOptionClick(button, pageNumber, feedbackId) {
+            // Visual feedback for clicked option
+            button.classList.add('option-clicked');
+            
+            const isCorrect = button.getAttribute('data-correct') === 'true';
+            const feedbackDiv = document.getElementById(feedbackId);
+            
+            if (isCorrect) {
+                button.classList.add('correct-answer');
+                feedbackDiv.innerHTML = '<div class="correct-feedback">✓ Correct!</div>';
+                
+                // Faster transition (500ms instead of 1000ms)
+                setTimeout(() => {
+                    let nextPage = pageNumber + 1;
+                    
+                    // Special routing
+                    if (pageNumber === 14) nextPage = 15;
+                    
+                    goToPage(nextPage);
+                }, 500);
+            } else {
+                // For verbal ability questions (page 2 & 3), just move on silently
+                if (pageNumber === 2 || pageNumber === 3) {
+                    setTimeout(() => {
+                        goToPage(pageNumber + 1);
+                    }, 300);
+                    return;
+                }
+
+                // Normal wrong-answer flow for identity questions
+                button.classList.add('wrong-answer');
+                feedbackDiv.innerHTML = '<div class="wrong-feedback">✗ Incorrect</div>';
+                wrongAnswerPage = pageNumber;
+
+                setTimeout(() => {
+                    goToPage(23);
+                }, 500);
+            }
+        }
+        
+        // Event Listeners
+        document.getElementById('startBtn').addEventListener('click', () => {
+            goToPage(2);
+        });
+        
+        // Verbal question 1
+        document.querySelectorAll('#page2 .option-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                handleOptionClick(this, 2, 'feedback2');
+            });
+        });
+        
+        // Verbal question 2
+        document.querySelectorAll('#page3 .option-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                handleOptionClick(this, 3, 'feedback3');
+            });
+        });
+        
+        // Bait Valentine question
+        document.getElementById('baitYes').addEventListener('click', () => {
+            goToPage(5);
+        });
+        
+        document.getElementById('baitNo').addEventListener('click', () => {
+            goToPage(6);
+        });
+        
+        // Retry bait question
+        document.getElementById('retryBait').addEventListener('click', () => {
+            goToPage(4);
+        });
+        
+        // Begin verification
+        document.getElementById('beginVerification').addEventListener('click', () => {
+            goToPage(7);
+        });
+        
+        // Identity verification questions
+        for (let i = 7; i <= 14; i++) {
+            if (i === 11 || i === 12) continue;
+            
+            const feedbackId = `feedback${i}`;
+            const pageNumber = i;
+            
+            const page = document.getElementById(`page${i}`);
+            if (page) {
+                const buttons = page.querySelectorAll('.option-btn');
+                buttons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        handleOptionClick(this, pageNumber, feedbackId);
+                    });
+                });
+            }
+        }
+        
+        // Special handling for question 5 (What would make my Riddhi look pretty?)
+        document.querySelectorAll('#page11 .option-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.classList.add('option-clicked');
+                setTimeout(() => goToPage(12), 300);
+            });
+        });
+        
+        // Next after pretty
+        document.getElementById('nextAfterPretty').addEventListener('click', () => {
+            goToPage(13);
+        });
+        
+        // Dart game
+        document.getElementById('throwDart').addEventListener('click', function() {
+            const dart = document.getElementById('dart');
+            this.disabled = true;
+            this.textContent = "Bullseye!";
+            
+            dart.classList.add('dart-thrown');
+            
+            setTimeout(() => {
+                document.getElementById('afterDart').classList.remove('hidden');
+            }, 800);
+        });
+        
+        document.getElementById('afterDart').addEventListener('click', () => {
+            goToPage(16);
+        });
+        
+        // Council meme
+        document.getElementById('afterCouncil').addEventListener('click', () => {
+            goToPage(17);
+        });
+        
+        // After verification
+        document.getElementById('afterVerification').addEventListener('click', () => {
+            goToPage(18);
+        });
+        
+        // Real Valentine question
+        document.getElementById('realYes').addEventListener('click', () => {
+            goToPage(20);
+        });
+        
+        document.getElementById('realNo').addEventListener('click', () => {
+            goToPage(19);
+        });
+        
+        // Retry real question
+        document.getElementById('retryReal').addEventListener('click', () => {
+            goToPage(18);
+        });
+        
+        // Bike ride question
+        document.getElementById('bikeYeah').addEventListener('click', () => {
+            goToPage(21);
+        });
+        
+        document.getElementById('bikeHellYeah').addEventListener('click', () => {
+            goToPage(21);
+        });
+        
+        // Kappa button
+        document.getElementById('kappaBtn').addEventListener('click', () => {
+            goToPage(22);
+        });
+        
+        // Wrong answer retry
+        document.getElementById('retryWrong').addEventListener('click', () => {
+            if (wrongAnswerPage) {
+                goToPage(wrongAnswerPage);
+            } else {
+                goToPage(7);
+            }
+        });
+        
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
